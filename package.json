@@ -1,0 +1,18 @@
+{
+  "name": "ai-mixer-relay",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Keeps the AI provider key off the AI Mixer installs: checks the install's token and monthly budget, forwards the request to xAI, records the cost.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsc -p tsconfig.json && node --test dist/test/",
+    "dev": "tsc -p tsconfig.json && node --env-file-if-exists=.env dist/scripts/local.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "~5.9.3"
+  }
+}

@@ -9,12 +9,13 @@
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "npm run compile && node --test dist/test/",
-    "dev": "npm run compile && node --env-file-if-exists=.env dist/scripts/local.js",
+    "test": "pnpm run compile && node --test dist/test/",
+    "dev": "pnpm run compile && node --env-file-if-exists=.env dist/scripts/local.js",
     "compile": "tsc -p tsconfig.json"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "typescript": "~5.9.3"
-  }
+  },
+  "packageManager": "pnpm@12.22.0"
 }

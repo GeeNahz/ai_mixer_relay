@@ -26,12 +26,14 @@ Refusals are JSON `{error, message}`: 401 bad token, 402 budget reached, 429 rat
 
 1. Push this folder to its own GitHub repository.
 2. In Vercel: **Add New → Project**, import the repository. Framework preset: **Other**. Leave Build Command and
-   Output Directory empty (`vercel.json` sets them; Vercel compiles `api/` itself; `npm run compile` is only for local tests).
+   Output Directory empty (`vercel.json` sets them; Vercel compiles `api/` itself; `pnpm compile` is only for local tests).
 3. **Storage → Marketplace → Upstash (Redis)**, create a free database and connect it to the project.
    That adds `KV_REST_API_URL` and `KV_REST_API_TOKEN`. Without it the relay refuses AI requests, because it couldn't keep budgets.
 4. **Settings → Environment Variables:**
    - `XAI_API_KEY`: a key made only for this relay. Set a monthly spend limit on the xAI account as well.
    - `RELAY_SECRET`: a long random string (`openssl rand -hex 32`).
+   - `ENABLE_EXPERIMENTAL_COREPACK` = `1`: makes Vercel use the pnpm version named in `package.json` (12.x).
+     Its default pnpm can't read this lockfile.
    - Optional: `MODEL_FAST`, `MODEL_REASONING` (check the exact ids in the xAI console), `PRICES`, the caps (see `.env.example`).
    - Don't set `ALLOW_MEMORY_STORE` on Vercel.
 5. Deploy, then open `https://<your-project>.vercel.app/api/health`. It should say `"ok": true` and `"store": "redis"`.
@@ -46,11 +48,11 @@ another host before charging churches.
 ## Run it locally
 
 ```sh
-npm install
+pnpm install
 cp .env.example .env    # fill in XAI_API_KEY and RELAY_SECRET
-npm run dev             # http://localhost:8787 (budgets kept in memory)
+pnpm dev                # http://localhost:8787 (budgets kept in memory)
 ```
 
 ## Tests
 
-`npm test` runs every case against a fake xAI and the in-memory store: no network, no credits.
+`pnpm test` runs every case against a fake xAI and the in-memory store: no network, no credits.

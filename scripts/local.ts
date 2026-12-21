@@ -5,6 +5,8 @@ import { deps } from "../src/deps.js";
 import { handle } from "../src/relay.js";
 
 const port = Number(process.env.RELAY_PORT || 8787);
+// On this machine one process keeps the budgets, so memory is enough.
+process.env.ALLOW_MEMORY_STORE ??= "1";
 
 createServer(async (req, res) => {
   const chunks: Buffer[] = [];

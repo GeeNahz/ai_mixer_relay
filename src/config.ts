@@ -17,7 +17,7 @@ export interface Config {
   perMinute: number;
   registrationsPerIpPerDay: number;
   disabled: boolean;
-  /** On Vercel, refuse to serve AI requests unless budgets live in shared storage. */
+  /** Refuse to spend unless budgets live in shared storage (only local runs and tests may use memory). */
   requireSharedStore: boolean;
 }
 
@@ -65,7 +65,7 @@ export function configFromEnv(env: Env): Config {
     perMinute: Math.max(1, Math.floor(num(env.REQUESTS_PER_MINUTE, 30))),
     registrationsPerIpPerDay: Math.max(1, Math.floor(num(env.REGISTRATIONS_PER_IP_PER_DAY, 5))),
     disabled: env.RELAY_DISABLED === "1" || env.RELAY_DISABLED === "true",
-    requireSharedStore: env.VERCEL === "1" && env.ALLOW_MEMORY_STORE !== "1",
+    requireSharedStore: env.ALLOW_MEMORY_STORE !== "1",
   };
 }
 

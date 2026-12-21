@@ -7,7 +7,7 @@ import { costMicro, handle, type Deps } from "../src/relay.js";
 import { memoryStore, redisStore } from "../src/store.js";
 import { issueToken, verifyToken } from "../src/tokens.js";
 
-const BASE_ENV: Env = { XAI_API_KEY: "xai-test", RELAY_SECRET: "s3cret", INSTALL_MONTHLY_CAP_USD: "1", GLOBAL_MONTHLY_CAP_USD: "3" };
+const BASE_ENV: Env = { ALLOW_MEMORY_STORE: "1", XAI_API_KEY: "xai-test", RELAY_SECRET: "s3cret", INSTALL_MONTHLY_CAP_USD: "1", GLOBAL_MONTHLY_CAP_USD: "3" };
 
 interface Sent { url: string; init: RequestInit; body: Record<string, unknown> }
 
@@ -186,13 +186,13 @@ test("provider errors are reported and cost nothing", async () => {
   assert.equal(usage.spent_usd, 0);
 });
 
-test("kill switch, and no spending on Vercel without shared storage", async () => {
+test("kill switch, and no spending without shared storage unless memory is allowed", async () => {
   const off = setup({ RELAY_DISABLED: "1" });
   const t = await off.register();
   assert.equal((await off.call("POST", "/v1/chat", chatBody(), t)).status, 503);
   assert.equal(off.sent.length, 0);
 
-  const vercel = setup({ VERCEL: "1" });
+  const vercel = setup({ ALLOW_MEMORY_STORE: "" });
   const res = await vercel.call("POST", "/v1/register", {});
   assert.equal(res.status, 503);
   assert.equal(((await res.json()) as { error: string }).error, "storage_not_configured");

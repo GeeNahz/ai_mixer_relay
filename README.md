@@ -25,7 +25,8 @@ Refusals are JSON `{error, message}`: 401 bad token, 402 budget reached, 429 rat
 ## Deploy on Vercel (free Hobby plan)
 
 1. Push this folder to its own GitHub repository.
-2. In Vercel: **Add New → Project**, import the repository. Framework preset: **Other**. No build settings needed.
+2. In Vercel: **Add New → Project**, import the repository. Framework preset: **Other**. Leave Build Command and
+   Output Directory empty (`vercel.json` sets them; Vercel compiles `api/` itself; `npm run compile` is only for local tests).
 3. **Storage → Marketplace → Upstash (Redis)**, create a free database and connect it to the project.
    That adds `KV_REST_API_URL` and `KV_REST_API_TOKEN`. Without it the relay refuses AI requests, because it couldn't keep budgets.
 4. **Settings → Environment Variables:**

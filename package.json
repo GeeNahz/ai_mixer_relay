@@ -4,12 +4,14 @@
   "private": true,
   "description": "Keeps the AI provider key off the AI Mixer installs: checks the install's token and monthly budget, forwards the request to xAI, records the cost.",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "tsc -p tsconfig.json && node --test dist/test/",
-    "dev": "tsc -p tsconfig.json && node --env-file-if-exists=.env dist/scripts/local.js"
+    "test": "npm run compile && node --test dist/test/",
+    "dev": "npm run compile && node --env-file-if-exists=.env dist/scripts/local.js",
+    "compile": "tsc -p tsconfig.json"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
